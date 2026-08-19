@@ -33,20 +33,18 @@
         vegetariano: true
       }
     ]
-    // Escreva seu código aqui
+    
+    function montarCardapioVegetariano(cardapio){
+      const OpcoesVeggie = cardapio.filter(prato => prato.vegetariano);
+      const listaCardapio = document.querySelector("#cardapio")
+      OpcoesVeggie.forEach(prato => {
+           let item = document.createElement("li");
+           item.textContent = prato.nome;
+           listaCardapio.appendChild(item);
+         })
+    }
 
-    // Solução comentada
-    // function montarCardapioVegetariano(cardapio) {
-    //   const listaCardapio = document.querySelector("#cardapio");
-    //   const opcoesVegetarianas = cardapio.filter(prato => prato.vegetariano === true);
-    //   opcoesVegetarianas.forEach(prato => {
-    //     let item = document.createElement("li");
-    //     item.textContent = prato.nome;
-    //     listaCardapio.appendChild(item);
-    //   })
-    // }
-
-    // montarCardapioVegetariano(cardapio);
+     montarCardapioVegetariano(cardapio);
   </script>
 </body>
 
